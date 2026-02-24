@@ -1,0 +1,350 @@
+:root {
+    --bg-color: #0a0a0a;
+    --card-bg: #161616;
+    --primary: #ff004c; /* Neon Red */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Navbar --- */
+.navbar {
+    padding: 20px 0;
+    position: absolute; /* Transparent floating nav */
+    width: 100%;
+    top: 0;
+    z-index: 10;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none; /* Removes the underline */
+    color: var(--text-main); /* Keeps it white */
+    cursor: pointer;
+}
+
+.logo:hover {
+    opacity: 0.8; /* Slight fade effect when you hover */
+}
+.highlight { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.user-name {
+    font-weight: 600;
+    margin-right: 15px;
+}
+.btn-logout, .btn-login {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.btn-register, .btn-logout:hover, .btn-login:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 70vh;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--bg-color)), 
+                url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=1920&auto=format&fit=crop'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+.hero p { color: var(--text-muted); font-size: 1.2rem; }
+
+/* --- Floating Search Bar --- */
+.search-container {
+    margin-top: -60px; /* Pull it up into the hero */
+    position: relative;
+    z-index: 5;
+}
+.search-form {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    display: flex;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+}
+.input-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+}
+.input-group label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+.input-group input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #333;
+    color: white;
+    padding: 10px 0;
+    font-size: 1rem;
+    outline: none;
+}
+.input-group input:focus { border-color: var(--primary); }
+.btn-search {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 40px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.btn-search:hover { transform: scale(1.05); }
+
+/* --- Cards Grid --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.results-section { margin-top: 60px; margin-bottom: 60px; }
+.section-title { margin-bottom: 30px; font-size: 1.8rem; }
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 20px rgba(255, 0, 76, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.price { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.date { background: #333; padding: 5px 10px; border-radius: 20px; font-size: 0.9rem; }
+
+.route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.arrow { color: var(--primary); }
+
+.driver-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+.avatar-circle {
+    width: 30px; height: 30px;
+    background: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: white;
+}
+.btn-book {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-book:hover { background: var(--primary); color: white; }
+
+/* --- Animations --- */
+.fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.8s forwards; }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-hidden { opacity: 0; transform: translateY(30px); transition: 0.6s ease-out; }
+.scroll-visible { opacity: 1; transform: translateY(0); }
+/* =========================================
+   AUTH PAGES (LOGIN / REGISTER) - FIXED
+   ========================================= */
+
+/* 1. FORCE CENTER ALIGNMENT */
+/* This container now takes up the FULL screen height (100vh) */
+.hero {
+    /* If you are wrapping the auth page in the 'hero' class, 
+       we ensure it centers content vertically and horizontally */
+    min-height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 2. THE GLASS CARD */
+.auth-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px; /* Nice standard width */
+    padding: 60px 40px; /* Big internal spacing */
+    background: rgba(10, 10, 10, 0.90); /* Very Dark Glass */
+    backdrop-filter: blur(15px); /* Strong blur behind it */
+    border: 1px solid rgba(255, 0, 76, 0.3); /* Subtle Red Border */
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8); /* Deep shadow */
+    text-align: center;
+}
+
+/* 3. INPUTS (DARK & SLEEK) */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Space between inputs */
+    margin-top: 30px;
+    text-align: left; /* Keep labels left-aligned */
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary); /* Neon Red */
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.input-group input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    color: white;
+    padding: 18px; /* Tall, comfortable inputs */
+    border-radius: 10px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    background: #222;
+    box-shadow: 0 0 15px rgba(255, 0, 76, 0.2);
+}
+
+/* 4. THE BUTTON (FORCE RED) */
+.btn-auth {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    background-color: #ff004c !important; /* Force Red */
+    background: linear-gradient(135deg, #ff004c, #b30036) !important;
+    color: white !important;
+    border: none;
+    border-radius: 50px; /* Rounded pill shape looks more modern */
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 0, 76, 0.4); /* Glowing Red Shadow */
+    transition: all 0.3s ease;
+}
+
+.btn-auth:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 0, 76, 0.6);
+    filter: brightness(1.2);
+}
+
+/* 5. FOOTER LINKS */
+.auth-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+}
+.auth-footer a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+.auth-footer a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Autofill Hack (Keeps inputs dark) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #1a1a1a inset !important;
+    -webkit-text-fill-color: white !important;
+}
