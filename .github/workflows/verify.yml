@@ -16,11 +16,6 @@ jobs:
           extensions: pdo_sqlite, mbstring
           coverage: none
       - run: cp .env.example .env
-      - run: composer update --no-interaction --prefer-dist --no-scripts --no-plugins --no-audit
-      - name: Record public dependency lock for review
-        run: |
-          sha256sum composer.lock
-          gzip -nc composer.lock | base64 -w 1024 | sed 's/^/LOCKFILE=/'
       - run: composer install --no-interaction --prefer-dist
       - run: php artisan key:generate
       - run: php artisan test
