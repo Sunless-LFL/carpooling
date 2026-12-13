@@ -6,6 +6,7 @@ use App\Models\Trajet;
 use App\Models\Reservation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class TrajetController extends Controller
 {
@@ -148,17 +149,22 @@ class TrajetController extends Controller
     // Process Payment & Create Reservation
     public function processPayment(Request $request, $id)
     {
-        $trajet = Trajet::findOrFail($id);
-
-        // Create Reservation
-        $reservation = Reservation::create([
-            'user_id' => auth()->id(),
-            'trajet_id' => $trajet->id,
-            'payment_method' => $request->payment_method,
+        $data = $request->validate([
+            'payment_method' => 'required|string|in:Carte Bancaire,Apple Pay,PayPal',
         ]);
 
-        // Remove a seat
-        $trajet->decrement('nb_places_restantes');
+        $reservation = DB::transaction(function () use ($id, $data) {
+            $updated = Trajet::whereKey($id)->where('statut', 'ouvert')
+                ->where('nb_places_restantes', '>', 0)
+                ->decrement('nb_places_restantes');
+            abort_unless($updated === 1, 409, 'Trajet indisponible.');
+
+            return Reservation::create([
+                'user_id' => auth()->id(),
+                'trajet_id' => $id,
+                'payment_method' => $data['payment_method'],
+            ]);
+        }, 3);
 
         // Redirect to Ticket
         return redirect()->route('trajets.ticket', $reservation->id);
@@ -199,18 +205,15 @@ class TrajetController extends Controller
     // Cancel/Refund Reservation
     public function cancelReservation($id)
     {
-        $reservation = Reservation::findOrFail($id);
-
-        // SECURITY: Only the buyer can cancel
-        if ($reservation->user_id != auth()->id()) {
-            abort(403, "Ce n'est pas votre réservation.");
-        }
-
-        // 1. Give the seat back to the trip
-        $reservation->trajet->increment('nb_places_restantes');
-
-        // 2. Delete the reservation
-        $reservation->delete();
+        DB::transaction(function () use ($id) {
+            $reservation = Reservation::lockForUpdate()->findOrFail($id);
+            abort_unless($reservation->user_id == auth()->id(), 403);
+            $restored = Trajet::whereKey($reservation->trajet_id)
+                ->whereColumn('nb_places_restantes', '<', 'nb_places_total')
+                ->increment('nb_places_restantes');
+            abort_unless($restored === 1, 409, 'Capacité incohérente.');
+            $reservation->delete();
+        }, 3);
 
         return back()->with('success', 'Remboursement effectué.');
     }
